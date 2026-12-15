@@ -5,6 +5,7 @@ import { IdeaInput } from "@/components/IdeaInput";
 import { ContactPicker, type ContactType } from "@/components/ContactPicker";
 import { PlanPreview } from "@/components/PlanPreview";
 import { BusinessContext } from "@/components/BusinessContext";
+import { PlanStatus } from "@/components/PlanStatus";
 import { createOrder, uploadAttachment } from "@/lib/api";
 import { Gift, MapPin, Scale, AlertTriangle, Loader2 } from "lucide-react";
 
@@ -25,7 +26,7 @@ export default function TryPage() {
   const [contactType, setContactType] = useState<ContactType>("telegram");
   const [contactValue, setContactValue] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [planToken, setPlanToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function submit() {
@@ -88,7 +89,7 @@ export default function TryPage() {
       if (file) {
         await uploadAttachment(order.id, file);
       }
-      setSubmitted(true);
+      setPlanToken(order.customer_token);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -96,47 +97,13 @@ export default function TryPage() {
     }
   }
 
-  if (submitted) {
+  if (planToken) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/15 text-emerald-500 mb-6">
-          <Gift size={40} />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">Идея принята!</h1>
-        <p className="text-[var(--muted)] mb-2 max-w-xl mx-auto">
-          Сейчас собираем бесплатный бизнес-план — юридическую чистку, карту
-          конкурентов и топ-3 риска.
-        </p>
-        <p className="text-[var(--muted)] mb-2 max-w-xl mx-auto">
-          Это займёт 1–3 минуты. Готовый план придёт{" "}
-          <strong className="text-[var(--foreground)]">
-            {contactType === "telegram"
-              ? `в Telegram на ${contactValue.startsWith("@") ? contactValue : "@" + contactValue}`
-              : `на email ${contactValue}`}
-          </strong>
-          .
-        </p>
-        {contactType === "telegram" ? (
-          <p className="text-sm text-[var(--muted)] mb-8 max-w-xl mx-auto">
-            План пришлёт наш бот{" "}
-            <a
-              href="https://t.me/businessplan24_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--accent)] underline font-medium"
-            >
-              @businessplan24_bot
-            </a>
-            . Найди его в Telegram и нажми «Старт», если ещё не общались.
-          </p>
-        ) : (
-          <p className="text-sm text-[var(--muted)] mb-8 max-w-xl mx-auto">
-            Если не увидишь письма за 5 минут — проверь папку «Спам».
-          </p>
-        )}
+        <PlanStatus token={planToken} />
         <a
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          href="/gotovyplan/"
+          className="mt-10 inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
         >
           ← На главную
         </a>

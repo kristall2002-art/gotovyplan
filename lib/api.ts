@@ -1,5 +1,30 @@
 export const API_BASE = "https://bp24-api.152-53-60-176.nip.io";
 
+export interface PlanStatusInfo {
+  order_id: number;
+  state: "awaiting_payment" | "preparing" | "ready" | "cancelled";
+  tier: string;
+  file_type: string | null;
+  email_sent: boolean;
+}
+
+// Страница заказа с кнопкой «Скачать». basePath сайта Next сюда сам не подставит.
+export function planPageUrl(orderId: number, token: string): string {
+  return `/gotovyplan/paid/?order=${orderId}&t=${encodeURIComponent(token)}`;
+}
+
+export function planFileUrl(token: string): string {
+  return `${API_BASE}/api/plan/${encodeURIComponent(token)}/file`;
+}
+
+// null — заказа с таким токеном нет; исключение — нет связи, можно повторить.
+export async function getPlanStatus(token: string): Promise<PlanStatusInfo | null> {
+  const res = await fetch(`${API_BASE}/api/plan/${encodeURIComponent(token)}`, { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Сервер вернул ${res.status}`);
+  return res.json();
+}
+
 export interface OrderPayload {
   source?: "site" | "bot" | "admin";
   tariff: "quick" | "soc" | "full" | "pro" | "try" | "other";

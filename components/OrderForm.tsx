@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
-import { checkPromo, createOrder, createPayment } from "@/lib/api";
+import { checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
 
 interface Props {
   buttonLabel: string;
@@ -72,6 +72,10 @@ export function OrderForm({
       setError("Заполни тип бизнеса, регион и город — без этого не получится посчитать цифры.");
       return;
     }
+    if (!idea || idea.trim().length < 10) {
+      setError("Расскажи идею голосом или текстом, хотя бы 10 символов: без неё план не собрать.");
+      return;
+    }
     if (!name.trim()) {
       setError("Укажи имя — как к тебе обращаться.");
       return;
@@ -110,7 +114,7 @@ export function OrderForm({
         city: city?.trim() || undefined,
       });
       if (order.free) {
-        window.location.href = "/paid";
+        window.location.href = planPageUrl(order.id, order.customer_token);
         return;
       }
       const payment = await createPayment(order.id);
