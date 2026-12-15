@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 interface Tariff {
@@ -39,7 +40,7 @@ export function NextStep({ currentLabel, currentPrice, others }: Props) {
       </p>
       <div className="grid sm:grid-cols-3 gap-3">
         {others.map((t) => (
-          <a
+          <Link
             key={t.href}
             href={t.href}
             className="block p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--muted-bg)] transition-all"
@@ -47,7 +48,7 @@ export function NextStep({ currentLabel, currentPrice, others }: Props) {
             <div className="text-sm font-semibold mb-1">{t.title}</div>
             <div className="text-xs text-[var(--accent)] mb-1">{t.price}</div>
             <div className="text-xs text-[var(--muted)]">{t.hint}</div>
-          </a>
+          </Link>
         ))}
       </div>
     </div>

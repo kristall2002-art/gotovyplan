@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { IdeaInput } from "@/components/IdeaInput";
 import { NextStep } from "@/components/NextStep";
@@ -88,9 +89,9 @@ export default function QuickPage() {
         </ul>
         <p className="text-sm mt-5">
           Нужно подробнее? Тогда смотри{" "}
-          <a href="/full" className="text-[var(--accent)] underline">
+          <Link href="/full" className="text-[var(--accent)] underline">
             Полный бизнес-план
-          </a>
+          </Link>
           .
         </p>
       </div>

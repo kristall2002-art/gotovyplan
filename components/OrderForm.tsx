@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
 import { checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
@@ -218,32 +219,32 @@ export function OrderForm({
         />
         <span className="text-[13px] leading-snug text-[var(--muted)]">
           Я принимаю условия{" "}
-          <a
+          <Link
             href="/offer"
             target="_blank"
             rel="noopener"
             className="text-[var(--accent)] hover:underline"
           >
             Публичной оферты
-          </a>
+          </Link>
           ,{" "}
-          <a
+          <Link
             href="/privacy"
             target="_blank"
             rel="noopener"
             className="text-[var(--accent)] hover:underline"
           >
             Политики конфиденциальности
-          </a>{" "}
+          </Link>{" "}
           и даю{" "}
-          <a
+          <Link
             href="/consent"
             target="_blank"
             rel="noopener"
             className="text-[var(--accent)] hover:underline"
           >
             Согласие на обработку персональных данных
-          </a>{" "}
+          </Link>{" "}
           по 152-ФЗ
         </span>
       </label>

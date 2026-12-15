@@ -1,3 +1,4 @@
+import Link from "next/link";
 type LegalFooterProps = {
   current: "offer" | "privacy" | "consent";
 };
@@ -23,7 +24,7 @@ export function LegalFooter({ current }: LegalFooterProps) {
         Связанные документы:{" "}
         {others.map((k, i) => (
           <span key={k}>
-            <a href={DOCS[k].href}>{DOCS[k].label}</a>
+            <Link href={DOCS[k].href}>{DOCS[k].label}</Link>
             {i < others.length - 1 ? " · " : ""}
           </span>
         ))}

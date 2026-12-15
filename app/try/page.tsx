@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { IdeaInput } from "@/components/IdeaInput";
 import { ContactPicker, type ContactType } from "@/components/ContactPicker";
@@ -101,12 +102,12 @@ export default function TryPage() {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 text-center">
         <PlanStatus token={planToken} />
-        <a
-          href="/gotovyplan/"
+        <Link
+          href="/"
           className="mt-10 inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
         >
           ← На главную
-        </a>
+        </Link>
       </div>
     );
   }
@@ -227,13 +228,13 @@ export default function TryPage() {
 
       <p className="text-xs text-[var(--muted)] text-center mt-4">
         Нажимая кнопку, ты подтверждаешь согласие с{" "}
-        <a href="/offer" className="underline hover:text-[var(--accent)]">
+        <Link href="/offer" className="underline hover:text-[var(--accent)]">
           офертой
-        </a>{" "}
+        </Link>{" "}
         и{" "}
-        <a href="/privacy" className="underline hover:text-[var(--accent)]">
+        <Link href="/privacy" className="underline hover:text-[var(--accent)]">
           обработкой персональных данных
-        </a>
+        </Link>
         .
       </p>
 
@@ -244,15 +245,15 @@ export default function TryPage() {
           Уже понятно, что нужно глубже? Сразу выбери формат:
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <a
+          <Link
             href="/quick"
             className="block p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--muted-bg)] transition-all"
           >
             <div className="text-sm font-semibold mb-1">Быстрый расчёт</div>
             <div className="text-xs text-[var(--accent)] mb-1">990 ₽</div>
             <div className="text-xs text-[var(--muted)]">PDF, 5–7 страниц</div>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/soc"
             className="block p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--muted-bg)] transition-all"
           >
@@ -261,8 +262,8 @@ export default function TryPage() {
             <div className="text-xs text-[var(--muted)]">
               Под комиссию соцзащиты
             </div>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/full"
             className="block p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--muted-bg)] transition-all"
           >
@@ -271,8 +272,8 @@ export default function TryPage() {
             <div className="text-xs text-[var(--muted)]">
               30–40 страниц + Excel
             </div>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/pro"
             className="block p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--muted-bg)] transition-all"
           >
@@ -283,7 +284,7 @@ export default function TryPage() {
             <div className="text-xs text-[var(--muted)]">
               Для консультантов
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

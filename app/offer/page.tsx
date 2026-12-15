@@ -738,7 +738,7 @@ export default function OfferPage() {
       <p>
         12.1. Обработка персональных данных Заказчика осуществляется в соответствии
         с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и{" "}
-        <a href="/privacy">Политикой конфиденциальности</a>, размещённой по адресу{" "}
+        <Link href="/privacy">Политикой конфиденциальности</Link>, размещённой по адресу{" "}
         <a href="https://kristall2002-art.github.io/gotovyplan/privacy">
           https://kristall2002-art.github.io/gotovyplan/privacy
         </a>
@@ -749,7 +749,7 @@ export default function OfferPage() {
         12.2. Совершая акцепт настоящей оферты, Заказчик одновременно даёт согласие
         на обработку персональных данных на условиях, изложенных в Политике
         конфиденциальности и в{" "}
-        <a href="/consent">Согласии на обработку персональных данных</a>,
+        <Link href="/consent">Согласии на обработку персональных данных</Link>,
         размещённом по адресу{" "}
         <a href="https://kristall2002-art.github.io/gotovyplan/consent">
           https://kristall2002-art.github.io/gotovyplan/consent

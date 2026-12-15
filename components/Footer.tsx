@@ -1,3 +1,4 @@
+import Link from "next/link";
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border)] mt-24">
@@ -10,15 +11,15 @@ export function Footer() {
             </a>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/offer" className="hover:text-[var(--foreground)]">
+            <Link href="/offer" className="hover:text-[var(--foreground)]">
               Оферта
-            </a>
-            <a href="/privacy" className="hover:text-[var(--foreground)]">
+            </Link>
+            <Link href="/privacy" className="hover:text-[var(--foreground)]">
               Политика конфиденциальности
-            </a>
-            <a href="/consent" className="hover:text-[var(--foreground)]">
+            </Link>
+            <Link href="/consent" className="hover:text-[var(--foreground)]">
               Согласие на обработку ПД
-            </a>
+            </Link>
             <a href="mailto:bp24info@mail.ru" className="hover:text-[var(--foreground)]">
               Контакты
             </a>

@@ -271,7 +271,7 @@ export default function PrivacyPage() {
 
       <p>
         5.2. Согласие на обработку ПД оформляется отдельным документом{" "}
-        <a href="/consent">«Согласие на обработку персональных данных»</a>,
+        <Link href="/consent">«Согласие на обработку персональных данных»</Link>,
         размещённым по адресу{" "}
         <a href="https://kristall2002-art.github.io/gotovyplan/consent">
           https://kristall2002-art.github.io/gotovyplan/consent
