@@ -279,7 +279,7 @@ export default function ConsentPage() {
           </a>
         </li>
         <li>Telegram: @businessplan24_bot</li>
-        <li>Адрес для корреспонденции: 426073, г. Ижевск, ул. Молодёжная, д. 81, кв. 68</li>
+        <li>Город: Ижевск</li>
       </ul>
 
       <hr />
