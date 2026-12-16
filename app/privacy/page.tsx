@@ -581,7 +581,7 @@ export default function PrivacyPage() {
             <strong>bp24info@mail.ru</strong>
           </a>
         </li>
-        <li>Адрес для письменной корреспонденции: 426073, г. Ижевск, ул. Молодёжная, д. 81, кв. 68</li>
+        <li>Город: Ижевск</li>
       </ul>
 
       <p>
