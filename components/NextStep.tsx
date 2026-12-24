@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ORDERS_OPEN } from "@/lib/api";
 import { ArrowRight } from "lucide-react";
 
 interface Tariff {
@@ -21,6 +22,8 @@ export function NextStep({ currentLabel, currentPrice, others }: Props) {
     const el = document.getElementById("order-form");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  if (!ORDERS_OPEN) return null;
 
   return (
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 mb-6">

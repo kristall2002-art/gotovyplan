@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ORDERS_OPEN } from "@/lib/api";
 import { Paperclip, X } from "lucide-react";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 
@@ -24,6 +25,8 @@ export function IdeaInput({ value, onChange, onFileChange }: Props) {
     setFile(f);
     onFileChange?.(f);
   }
+
+  if (!ORDERS_OPEN) return null;
 
   return (
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 mb-6">

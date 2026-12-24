@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ORDERS_OPEN } from "@/lib/api";
+import { OrdersClosed } from "@/components/OrdersClosed";
 import { useEffect, useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
 import { BOT_URL, checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
@@ -138,6 +140,8 @@ export function OrderForm({
       setSubmitting(false);
     }
   }
+
+  if (!ORDERS_OPEN) return <OrdersClosed />;
 
   return (
     <div

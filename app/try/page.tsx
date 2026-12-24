@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ORDERS_OPEN } from "@/lib/api";
+import { OrdersClosed } from "@/components/OrdersClosed";
 import { useEffect, useState } from "react";
 import { IdeaInput } from "@/components/IdeaInput";
 import { ContactPicker, type ContactType } from "@/components/ContactPicker";
@@ -114,6 +116,8 @@ export default function TryPage() {
       </div>
     );
   }
+
+  if (!ORDERS_OPEN) return <div className="mx-auto max-w-3xl px-6 py-16"><OrdersClosed /></div>;
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">

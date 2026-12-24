@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ORDERS_OPEN } from "@/lib/api";
+import { OrdersClosed } from "@/components/OrdersClosed";
 import { ArrowRight, KeyRound, Loader2, Mail, Lock, ChevronRight } from "lucide-react";
 import { upgradeRequest, upgradeVerify } from "@/lib/api";
 
@@ -70,6 +72,8 @@ export default function UpgradePage() {
       setSubmitting(false);
     }
   }
+
+  if (!ORDERS_OPEN) return <div className="mx-auto max-w-xl px-6 py-16"><OrdersClosed /></div>;
 
   return (
     <div className="mx-auto max-w-xl px-6 py-16">

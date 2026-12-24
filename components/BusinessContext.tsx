@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ORDERS_OPEN } from "@/lib/api";
 import { Briefcase, MapPin } from "lucide-react";
 import { BUSINESS_TYPES, RUSSIA_REGIONS } from "@/lib/regions";
 import { Combobox } from "@/components/Combobox";
@@ -37,6 +38,8 @@ export function BusinessContext({
 
   const regionIsKnown = RUSSIA_REGIONS.includes(region);
   const cityListReady = cities !== null;
+
+  if (!ORDERS_OPEN) return null;
 
   return (
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 mb-6">
