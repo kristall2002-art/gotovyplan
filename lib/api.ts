@@ -1,4 +1,6 @@
-export const API_BASE = "https://bp24-api.152-53-60-176.nip.io";
+// Из России без VPN сам сервер не открывается, поэтому ходим через посредника на reg.ru
+// (~/bp24-backend/regru-proxy). Новый путь API надо добавить и там.
+export const API_BASE = "https://rinazolotareva.ru/bp24-api";
 
 export const BOT_URL = "https://t.me/businessplan24_bot";
 
