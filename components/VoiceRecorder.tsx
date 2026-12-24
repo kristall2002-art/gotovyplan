@@ -111,7 +111,7 @@ export function VoiceRecorder({ onText, disabled }: Props) {
         setError("Нет связи с сервером — проверь интернет и попробуй снова.");
       } else {
         setPhase("error");
-        setError(`Не получилось распознать: ${msg}`);
+        setError("Голос сейчас не распознаётся. Напиши идею текстом в поле ниже: этого достаточно.");
       }
     }
   }
