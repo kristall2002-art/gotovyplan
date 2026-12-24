@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
-import { checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
+import { BOT_URL, checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
 
 interface Props {
   buttonLabel: string;
@@ -39,6 +39,8 @@ export function OrderForm({
   const [discountPct, setDiscountPct] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Заявка сохранена, но счёт не создался: оплата временно не работает.
+  const [unpaid, setUnpaid] = useState<{ id: number; token: string } | null>(null);
   const [consentGiven, setConsentGiven] = useState(false);
 
   const finalPrice = Math.round(basePrice * (1 - discountPct / 100));
@@ -69,6 +71,7 @@ export function OrderForm({
 
   async function submit() {
     setError(null);
+    setUnpaid(null);
     if (!contextValid) {
       setError("Заполни тип бизнеса, регион и город — без этого не получится посчитать цифры.");
       return;
@@ -118,7 +121,12 @@ export function OrderForm({
         window.location.href = planPageUrl(order.id, order.customer_token);
         return;
       }
-      const payment = await createPayment(order.id);
+      const payment = await createPayment(order.id).catch(() => null);
+      if (!payment) {
+        setUnpaid({ id: order.id, token: order.customer_token });
+        setSubmitting(false);
+        return;
+      }
       window.location.href = payment.confirmation_url;
     } catch (e) {
       setError((e as Error).message);
@@ -207,6 +215,24 @@ export function OrderForm({
       {error && (
         <div className="mb-3 px-3 py-2 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm">
           {error}
+        </div>
+      )}
+
+      {unpaid && (
+        <div className="mb-3 px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-sm">
+          <p className="font-medium">Оплата временно не работает, скоро вернётся.</p>
+          <p className="mt-1">
+            Заявка №{unpaid.id} сохранена, деньги не списаны. Открой{" "}
+            <a
+              href={`${BOT_URL}?start=${unpaid.token}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--accent)] underline"
+            >
+              нашего бота в Telegram
+            </a>{" "}
+            и нажми «Старт»: напишем туда, как только можно будет оплатить.
+          </p>
         </div>
       )}
 

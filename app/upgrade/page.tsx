@@ -65,6 +65,7 @@ export default function UpgradePage() {
       if (msg.includes("403")) setError("Код неверный — проверь письмо.");
       else if (msg.includes("400") && msg.includes("expired")) setError("Код устарел. Запроси новый.");
       else if (msg.includes("400")) setError("Не получилось продолжить. Запроси код заново.");
+      else if (msg.includes("502")) setError("Оплата временно не работает, скоро вернётся. Деньги не списаны. Попробуй ещё раз через несколько минут; если код устареет, запроси новый.");
       else setError(`Ошибка: ${msg}`);
       setSubmitting(false);
     }

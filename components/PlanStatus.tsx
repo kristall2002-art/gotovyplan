@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, Download, Loader2, Send, XCircle } from "lucide-react";
-import { getPlanStatus, planFileUrl, type PlanStatusInfo } from "@/lib/api";
+import { BOT_URL, getPlanStatus, planFileUrl, type PlanStatusInfo } from "@/lib/api";
 
-const BOT_URL = "https://t.me/businessplan24_bot";
 const POLL_MS = 7000;
 
 interface Props {

@@ -1,5 +1,7 @@
 export const API_BASE = "https://bp24-api.152-53-60-176.nip.io";
 
+export const BOT_URL = "https://t.me/businessplan24_bot";
+
 export interface PlanStatusInfo {
   order_id: number;
   state: "awaiting_payment" | "preparing" | "ready" | "cancelled";
