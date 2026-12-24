@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ORDERS_OPEN } from "@/lib/api";
-import { OrdersClosed } from "@/components/OrdersClosed";
 import { useEffect, useState } from "react";
 import { IdeaInput } from "@/components/IdeaInput";
 import { ContactPicker, type ContactType } from "@/components/ContactPicker";
 import { PlanPreview } from "@/components/PlanPreview";
 import { BusinessContext } from "@/components/BusinessContext";
 import { PlanStatus } from "@/components/PlanStatus";
-import { createOrder, uploadAttachment } from "@/lib/api";
+import { OrdersClosed } from "@/components/OrdersClosed";
+import { ORDERS_OPEN, createOrder, uploadAttachment } from "@/lib/api";
 import { seen } from "@/lib/seen";
 import { Gift, MapPin, Scale, AlertTriangle, Loader2 } from "lucide-react";
 
@@ -117,8 +116,6 @@ export default function TryPage() {
     );
   }
 
-  if (!ORDERS_OPEN) return <div className="mx-auto max-w-3xl px-6 py-16"><OrdersClosed /></div>;
-
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
       <span className="inline-flex items-center gap-2 text-sm font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
@@ -215,11 +212,13 @@ export default function TryPage() {
         </div>
       )}
 
+      {!ORDERS_OPEN && <OrdersClosed />}
+
       <button
         type="button"
         onClick={submit}
-        disabled={submitting}
-        className="w-full px-8 py-5 rounded-xl bg-[var(--accent)] text-white font-bold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 disabled:cursor-wait"
+        disabled={!ORDERS_OPEN || submitting}
+        className="w-full px-8 py-5 rounded-xl bg-[var(--accent)] text-white font-bold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
         style={{ boxShadow: "0 0 30px rgba(14,165,233,0.35)" }}
       >
         {submitting ? (

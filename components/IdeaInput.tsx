@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ORDERS_OPEN } from "@/lib/api";
 import { Paperclip, X } from "lucide-react";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
+import { ORDERS_OPEN } from "@/lib/api";
 
 interface Props {
   value: string;
@@ -26,8 +26,6 @@ export function IdeaInput({ value, onChange, onFileChange }: Props) {
     onFileChange?.(f);
   }
 
-  if (!ORDERS_OPEN) return null;
-
   return (
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 mb-6">
       <h3 className="text-lg font-semibold mb-2">Расскажи свою идею</h3>
@@ -37,7 +35,7 @@ export function IdeaInput({ value, onChange, onFileChange }: Props) {
       </p>
 
       <div className="flex justify-center mb-4">
-        <VoiceRecorder onText={appendTranscript} />
+        <VoiceRecorder onText={appendTranscript} disabled={!ORDERS_OPEN} />
       </div>
 
       <textarea

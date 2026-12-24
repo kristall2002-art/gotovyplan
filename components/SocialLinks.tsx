@@ -1,3 +1,4 @@
+import { CHANNEL_URL } from "@/lib/api";
 function TelegramIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -18,7 +19,7 @@ export function SocialLinks() {
   return (
     <div className="hidden sm:flex items-center gap-2">
       <a
-        href="https://t.me/+NxIFCQBuxsA3Mzdi"
+        href={CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Telegram-канал"

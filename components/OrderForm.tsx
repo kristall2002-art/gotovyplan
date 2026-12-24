@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ORDERS_OPEN } from "@/lib/api";
-import { OrdersClosed } from "@/components/OrdersClosed";
 import { useEffect, useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
-import { BOT_URL, checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
+import { BOT_URL, CHANNEL_URL, ORDERS_OPEN, checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
+import { OrdersClosed } from "@/components/OrdersClosed";
 import { seen } from "@/lib/seen";
 
 interface Props {
@@ -140,8 +139,6 @@ export function OrderForm({
       setSubmitting(false);
     }
   }
-
-  if (!ORDERS_OPEN) return <OrdersClosed />;
 
   return (
     <div
@@ -284,10 +281,12 @@ export function OrderForm({
         </span>
       </label>
 
+      {!ORDERS_OPEN && <OrdersClosed />}
+
       <button
         type="button"
         onClick={submit}
-        disabled={submitting || !consentGiven || !name.trim() || !email.trim()}
+        disabled={!ORDERS_OPEN || submitting || !consentGiven || !name.trim() || !email.trim()}
         className="w-full px-8 py-4 rounded-xl bg-[var(--accent)] text-white font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {submitting ? (
@@ -313,7 +312,7 @@ export function OrderForm({
       <p className="text-xs text-[var(--muted)] text-center mt-3">
         Подпишись на{" "}
         <a
-          href="https://t.me/+NxIFCQBuxsA3Mzdi"
+          href={CHANNEL_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[var(--accent)] hover:underline"

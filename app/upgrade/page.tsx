@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ORDERS_OPEN } from "@/lib/api";
-import { OrdersClosed } from "@/components/OrdersClosed";
 import { ArrowRight, KeyRound, Loader2, Mail, Lock, ChevronRight } from "lucide-react";
-import { upgradeRequest, upgradeVerify } from "@/lib/api";
+import { OrdersClosed } from "@/components/OrdersClosed";
+import { ORDERS_OPEN, upgradeRequest, upgradeVerify } from "@/lib/api";
 
 const TARGETS = [
   { value: "quick", label: "Быстрый расчёт", price: 990 },
@@ -72,8 +71,6 @@ export default function UpgradePage() {
       setSubmitting(false);
     }
   }
-
-  if (!ORDERS_OPEN) return <div className="mx-auto max-w-xl px-6 py-16"><OrdersClosed /></div>;
 
   return (
     <div className="mx-auto max-w-xl px-6 py-16">
@@ -163,10 +160,11 @@ export default function UpgradePage() {
               </div>
             )}
 
+            {!ORDERS_OPEN && <OrdersClosed />}
             <button
               type="button"
               onClick={requestCode}
-              disabled={submitting}
+              disabled={!ORDERS_OPEN || submitting}
               className="w-full px-6 py-4 rounded-xl bg-[var(--accent)] text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {submitting ? <><Loader2 size={18} className="animate-spin" /> Отправляем код…</> : <>Получить код на email <ArrowRight size={18} /></>}

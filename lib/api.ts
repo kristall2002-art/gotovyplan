@@ -2,10 +2,11 @@
 // (~/bp24-backend/regru-proxy). Новый путь API надо добавить и там.
 export const API_BASE = "https://rinazolotareva.ru/bp24-api";
 
-// false — приём заявок закрыт, вместо форм стоит OrdersClosed
+// false — приём заявок закрыт: форма на виду, отправка выключена, рядом OrdersClosed
 export const ORDERS_OPEN: boolean = false;
 
 export const BOT_URL = "https://t.me/businessplan24_bot";
+export const CHANNEL_URL = "https://t.me/+NxIFCQBuxsA3Mzdi";
 
 export interface PlanStatusInfo {
   order_id: number;
