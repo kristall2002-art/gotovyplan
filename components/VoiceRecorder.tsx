@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Loader2, AlertTriangle } from "lucide-react";
 import { transcribeAudio } from "@/lib/api";
 
+// Дольше не успеет расшифроваться за время, которое ждёт посредник (~/bp24-backend/pc_speech.py)
+const MAX_RECORD_MS = 2 * 60 * 1000;
+
 type Phase = "idle" | "recording" | "transcribing" | "error";
 
 interface Props {
@@ -20,10 +23,12 @@ export function VoiceRecorder({ onText, disabled }: Props) {
   const streamRef = useRef<MediaStream | null>(null);
   const isStartingRef = useRef<boolean>(false);
   const errorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const limitTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
       streamRef.current?.getTracks().forEach((t) => t.stop());
+      if (limitTimeoutRef.current) clearTimeout(limitTimeoutRef.current);
       if (errorTimeoutRef.current) {
         clearTimeout(errorTimeoutRef.current);
         errorTimeoutRef.current = null;
@@ -63,6 +68,7 @@ export function VoiceRecorder({ onText, disabled }: Props) {
       rec.ondataavailable = (e) => { if (e.data.size > 0) chunksRef.current.push(e.data); };
       rec.onstop = handleStop;
       rec.start();
+      limitTimeoutRef.current = setTimeout(stop, MAX_RECORD_MS);
       setPhase("recording");
     } catch (e) {
       setPhase("error");
@@ -80,6 +86,8 @@ export function VoiceRecorder({ onText, disabled }: Props) {
   }
 
   function stop() {
+    if (limitTimeoutRef.current) clearTimeout(limitTimeoutRef.current);
+    limitTimeoutRef.current = null;
     const rec = mediaRecRef.current;
     if (rec && rec.state !== "inactive") rec.stop();
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -142,10 +150,10 @@ export function VoiceRecorder({ onText, disabled }: Props) {
       </button>
 
       {isRecording && (
-        <p className="text-xs text-rose-500">● Идёт запись. Говори, потом нажми ещё раз — расшифруем.</p>
+        <p className="text-xs text-rose-500">● Идёт запись. Говори до 2 минут, потом нажми ещё раз — расшифруем.</p>
       )}
       {isTranscribing && (
-        <p className="text-xs text-[var(--muted)]">Распознаём речь…</p>
+        <p className="text-xs text-[var(--muted)]">Распознаём речь, это займёт до минуты…</p>
       )}
       {error && (
         <p className="text-xs text-rose-500 inline-flex items-center gap-1.5">

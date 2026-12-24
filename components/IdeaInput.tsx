@@ -29,7 +29,7 @@ export function IdeaInput({ value, onChange, onFileChange }: Props) {
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 mb-6">
       <h3 className="text-lg font-semibold mb-2">Расскажи свою идею</h3>
       <p className="text-sm text-[var(--muted)] mb-4">
-        Нажми на микрофон и наговори, или напиши текстом, или приложи файл.
+        Нажми на микрофон и наговори (до 2 минут за раз, можно несколько раз), или напиши текстом, или приложи файл.
         Аудио используется только для расшифровки и сразу удаляется.
       </p>
 
