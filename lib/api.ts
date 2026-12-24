@@ -1,9 +1,8 @@
-// Из России без VPN сам сервер не открывается, поэтому ходим через посредника на reg.ru
-// (~/bp24-backend/regru-proxy). Новый путь API надо добавить и там.
+// Приём заявок, оплата и база — в России, на хостинге REG.RU (~/bp24-backend/moscow).
 export const API_BASE = "https://rinazolotareva.ru/bp24-api";
 
 // false — приём заявок закрыт: форма на виду, отправка выключена, рядом OrdersClosed
-export const ORDERS_OPEN: boolean = false;
+export const ORDERS_OPEN: boolean = true;
 
 export const BOT_URL = "https://t.me/businessplan24_bot";
 export const CHANNEL_URL = "https://t.me/+NxIFCQBuxsA3Mzdi";
@@ -33,25 +32,20 @@ export async function getPlanStatus(token: string): Promise<PlanStatusInfo | nul
   return res.json();
 }
 
+// Версия текста согласия: пишется в базу вместе с заявкой. Меняется текст галочки или /consent — менять и её.
+export const CONSENT_VERSION = "2026-12-24";
+
 export interface OrderPayload {
-  source?: "site" | "bot" | "admin";
   tariff: "quick" | "soc" | "full" | "pro" | "try" | "other";
   name?: string;
   telegram?: string;
   email?: string;
   promo_code?: string;
-  discount_pct?: number;
-  base_price?: number;
-  final_price?: number;
   idea?: string;
   business_type?: string;
   region?: string;
   city?: string;
-  address?: string;
-  lat?: number;
-  lon?: number;
-  notes?: string;
-  has_attachment?: boolean;
+  file?: string; // номер файла из uploadFile
 }
 
 export async function checkPromo(code: string, tariff: string): Promise<{ valid: boolean; discount_pct: number; final_price: number | null }> {
@@ -67,46 +61,41 @@ export async function checkPromo(code: string, tariff: string): Promise<{ valid:
   return res.json();
 }
 
-export async function createOrder(p: OrderPayload): Promise<{ ok: true; id: number; created_at: string; customer_token: string; final_price?: number | null; free?: boolean }> {
-  const body: Record<string, unknown> = { source: "site", ...p };
-  Object.keys(body).forEach((k) => {
-    const v = body[k];
-    if (v === "" || v === null || v === undefined) delete body[k];
-  });
+const NOT_SENT = "Заявка не отправилась и не сохранилась. Проверь интернет и попробуй ещё раз через минуту.";
+
+export async function createOrder(p: OrderPayload): Promise<{ ok: true; id: number; customer_token: string; final_price: number | null; free: boolean }> {
   const res = await fetch(`${API_BASE}/api/order`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Сервер вернул ${res.status}: ${text}`);
-  }
+    body: JSON.stringify({ ...p, consent: true, consent_version: CONSENT_VERSION }),
+    signal: AbortSignal.timeout(60000),
+  }).catch(() => null);
+  if (res?.status === 422) throw new Error("Заявка не отправилась: проверь, что все поля заполнены верно.");
+  if (!res?.ok) throw new Error(NOT_SENT);
   return res.json();
 }
 
-export async function uploadAttachment(orderId: number, file: File): Promise<{ ok: true; attachment: string; size: number }> {
+// Номер файла для заявки; ошибка с понятным текстом, если текст из файла не взялся.
+export async function uploadFile(file: File): Promise<string> {
   const fd = new FormData();
   fd.append("file", file);
-  const res = await fetch(`${API_BASE}/api/order/${orderId}/attachment`, {
-    method: "POST",
-    body: fd,
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Файл не загрузился (${res.status}): ${text}`);
+  fd.append("consent", "1");
+  fd.append("consent_version", CONSENT_VERSION);
+  const res = await fetch(`${API_BASE}/api/file`, { method: "POST", body: fd, signal: AbortSignal.timeout(120000) }).catch(() => null);
+  if (!res?.ok) throw new Error(res?.status === 413 ? "Файл больше 10 МБ, он не отправился." : NOT_SENT);
+  const r = (await res.json()) as { read: boolean; file?: string };
+  if (!r.read || !r.file) {
+    throw new Error(`Из файла «${file.name}» не получилось взять текст, в плане он не учтётся. Убери файл, впиши главное в описание и отправь ещё раз.`);
   }
-  return res.json();
+  return r.file;
 }
 
-export async function createPayment(orderId: number): Promise<{ ok: true; confirmation_url: string; payment_id: string; amount: number }> {
-  const res = await fetch(`${API_BASE}/api/order/${orderId}/payment`, {
+export async function createPayment(orderId: number, token: string): Promise<{ ok: true; confirmation_url: string; amount: number }> {
+  const res = await fetch(`${API_BASE}/api/order/${orderId}/payment?t=${encodeURIComponent(token)}`, {
     method: "POST",
+    signal: AbortSignal.timeout(60000),
   });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Ошибка оплаты (${res.status}): ${text}`);
-  }
+  if (!res.ok) throw new Error(`${res.status}`);
   return res.json();
 }
 
@@ -123,15 +112,22 @@ export async function upgradeRequest(orderId: number, email: string, targetTier:
   return res.json();
 }
 
-export async function transcribeAudio(blob: Blob): Promise<{ text: string }> {
+// Запись уходит в Россию и расшифровывается на нашем ПК в Рязани; ответа ждём, спрашивая раз в 2 секунды.
+export async function transcribeAudio(blob: Blob): Promise<string> {
   const fd = new FormData();
   fd.append("audio", blob, "voice.webm");
-  const res = await fetch(`${API_BASE}/api/transcribe`, { method: "POST", body: fd });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`${res.status}: ${text}`);
+  fd.append("consent", "1");
+  fd.append("consent_version", CONSENT_VERSION);
+  const res = await fetch(`${API_BASE}/api/voice`, { method: "POST", body: fd, signal: AbortSignal.timeout(90000) });
+  if (!res.ok) throw new Error(`${res.status}`);
+  const { id } = (await res.json()) as { id: string };
+  for (const until = Date.now() + 200000; Date.now() < until; ) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const v = await fetch(`${API_BASE}/api/voice/${id}`, { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+    if (v?.state === "done") return v.text ?? "";
+    if (v?.state === "fail") break;
   }
-  return res.json();
+  throw new Error("voice");
 }
 
 export async function upgradeVerify(orderId: number, code: string, targetTier: string): Promise<{

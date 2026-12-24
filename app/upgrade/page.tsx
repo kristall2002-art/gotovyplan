@@ -44,7 +44,7 @@ export default function UpgradePage() {
       if (msg.includes("404")) setError("Не нашли заказ с таким номером. Проверь номер.");
       else if (msg.includes("403")) setError("Email не совпадает с тем, что был при заказе.");
       else if (msg.includes("400")) setError("Этот тариф уже открыт или ниже текущего. Выбери выше.");
-      else setError(`Ошибка: ${msg}`);
+      else setError("Письмо с кодом сейчас не отправляется. Попробуй позже.");
     } finally {
       setSubmitting(false);
     }
@@ -67,7 +67,7 @@ export default function UpgradePage() {
       else if (msg.includes("400") && msg.includes("expired")) setError("Код устарел. Запроси новый.");
       else if (msg.includes("400")) setError("Не получилось продолжить. Запроси код заново.");
       else if (msg.includes("502")) setError("Оплата временно не работает, скоро вернётся. Деньги не списаны. Попробуй ещё раз через несколько минут; если код устареет, запроси новый.");
-      else setError(`Ошибка: ${msg}`);
+      else setError("Не получилось продолжить: нет связи. Попробуй ещё раз через минуту.");
       setSubmitting(false);
     }
   }

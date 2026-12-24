@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
-import { BOT_URL, CHANNEL_URL, ORDERS_OPEN, checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
+import { BOT_URL, CHANNEL_URL, ORDERS_OPEN, checkPromo, createOrder, createPayment, planPageUrl, uploadFile } from "@/lib/api";
+import { ConsentBoxes } from "@/components/ConsentBoxes";
+import { useConsent } from "@/lib/consent";
 import { OrdersClosed } from "@/components/OrdersClosed";
 import { seen } from "@/lib/seen";
 
@@ -12,6 +13,7 @@ interface Props {
   basePrice: number;
   tariff: "quick" | "soc" | "full" | "pro" | "other";
   idea?: string;
+  file?: File | null;
   businessType?: string;
   region?: string;
   city?: string;
@@ -27,6 +29,7 @@ export function OrderForm({
   basePrice,
   tariff,
   idea,
+  file,
   businessType,
   region,
   city,
@@ -43,7 +46,8 @@ export function OrderForm({
   const [error, setError] = useState<string | null>(null);
   // Заявка сохранена, но счёт не создался: оплата временно не работает.
   const [unpaid, setUnpaid] = useState<{ id: number; token: string } | null>(null);
-  const [consentGiven, setConsentGiven] = useState(false);
+  const [offerAccepted, setOfferAccepted] = useState(false);
+  const consentGiven = useConsent();
 
   useEffect(() => seen("form"), []);
 
@@ -92,8 +96,8 @@ export function OrderForm({
       setError("Email нужен для отправки чека и плана. Проверь формат.");
       return;
     }
-    if (!consentGiven) {
-      setError("Без согласия с офертой и политикой конфиденциальности не можем принять заказ.");
+    if (!offerAccepted || !consentGiven) {
+      setError("Поставь обе галочки: без них принять заказ не можем.");
       return;
     }
     // Авто-применение если код введён но забыли нажать «Применить»
@@ -103,30 +107,28 @@ export function OrderForm({
       effectiveDiscount = await applyPromo();
     }
     const code = effectiveDiscount > 0 ? typedCode : undefined;
-    const effectiveFinalPrice = Math.round(basePrice * (1 - effectiveDiscount / 100));
 
     setSubmitting(true);
     seen("submit");
     try {
+      const fileId = file ? await uploadFile(file) : undefined;
       const order = await createOrder({
         tariff,
         name: name.trim(),
         telegram: telegram.trim() || undefined,
         email: email.trim(),
         promo_code: code,
-        discount_pct: effectiveDiscount,
-        base_price: basePrice,
-        final_price: effectiveFinalPrice,
         idea: idea?.trim() || undefined,
         business_type: businessType || undefined,
         region: region?.trim() || undefined,
         city: city?.trim() || undefined,
+        file: fileId,
       });
       if (order.free) {
         window.location.href = planPageUrl(order.id, order.customer_token);
         return;
       }
-      const payment = await createPayment(order.id).catch(() => null);
+      const payment = await createPayment(order.id, order.customer_token).catch(() => null);
       if (!payment) {
         setUnpaid({ id: order.id, token: order.customer_token });
         setSubmitting(false);
@@ -242,51 +244,14 @@ export function OrderForm({
         </div>
       )}
 
-      <label className="flex items-start gap-2 mb-4 cursor-pointer select-none">
-        <input
-          type="checkbox"
-          checked={consentGiven}
-          onChange={(e) => setConsentGiven(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)] cursor-pointer"
-        />
-        <span className="text-[13px] leading-snug text-[var(--muted)]">
-          Я принимаю условия{" "}
-          <Link
-            href="/offer"
-            target="_blank"
-            rel="noopener"
-            className="text-[var(--accent)] hover:underline"
-          >
-            Публичной оферты
-          </Link>
-          ,{" "}
-          <Link
-            href="/privacy"
-            target="_blank"
-            rel="noopener"
-            className="text-[var(--accent)] hover:underline"
-          >
-            Политики конфиденциальности
-          </Link>{" "}
-          и даю{" "}
-          <Link
-            href="/consent"
-            target="_blank"
-            rel="noopener"
-            className="text-[var(--accent)] hover:underline"
-          >
-            Согласие на обработку персональных данных
-          </Link>{" "}
-          по 152-ФЗ
-        </span>
-      </label>
+      <ConsentBoxes offer={offerAccepted} onOffer={setOfferAccepted} />
 
       {!ORDERS_OPEN && <OrdersClosed />}
 
       <button
         type="button"
         onClick={submit}
-        disabled={!ORDERS_OPEN || submitting || !consentGiven || !name.trim() || !email.trim()}
+        disabled={!ORDERS_OPEN || submitting || !offerAccepted || !consentGiven || !name.trim() || !email.trim()}
         className="w-full px-8 py-4 rounded-xl bg-[var(--accent)] text-white font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {submitting ? (

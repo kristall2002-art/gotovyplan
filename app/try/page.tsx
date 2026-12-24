@@ -8,7 +8,9 @@ import { PlanPreview } from "@/components/PlanPreview";
 import { BusinessContext } from "@/components/BusinessContext";
 import { PlanStatus } from "@/components/PlanStatus";
 import { OrdersClosed } from "@/components/OrdersClosed";
-import { ORDERS_OPEN, createOrder, uploadAttachment } from "@/lib/api";
+import { ORDERS_OPEN, createOrder, uploadFile } from "@/lib/api";
+import { ConsentBoxes } from "@/components/ConsentBoxes";
+import { useConsent } from "@/lib/consent";
 import { seen } from "@/lib/seen";
 import { Gift, MapPin, Scale, AlertTriangle, Loader2 } from "lucide-react";
 
@@ -31,6 +33,8 @@ export default function TryPage() {
   const [submitting, setSubmitting] = useState(false);
   const [planToken, setPlanToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [offerAccepted, setOfferAccepted] = useState(false);
+  const consentGiven = useConsent();
 
   useEffect(() => seen("form"), []);
 
@@ -70,8 +74,14 @@ export default function TryPage() {
       return;
     }
 
+    if (!offerAccepted || !consentGiven) {
+      setError("Поставь обе галочки: без них принять заявку не можем.");
+      return;
+    }
+
     setSubmitting(true);
     try {
+      const fileId = file ? await uploadFile(file) : undefined;
       const tg =
         contactType === "telegram"
           ? contactValue.startsWith("@")
@@ -87,13 +97,8 @@ export default function TryPage() {
         business_type: businessType,
         region: region.trim(),
         city: city.trim(),
-        base_price: 0,
-        final_price: 0,
-        has_attachment: Boolean(file),
+        file: fileId,
       });
-      if (file) {
-        await uploadAttachment(order.id, file);
-      }
       setPlanToken(order.customer_token);
     } catch (e) {
       setError((e as Error).message);
@@ -212,12 +217,14 @@ export default function TryPage() {
         </div>
       )}
 
+      <ConsentBoxes offer={offerAccepted} onOffer={setOfferAccepted} />
+
       {!ORDERS_OPEN && <OrdersClosed />}
 
       <button
         type="button"
         onClick={submit}
-        disabled={!ORDERS_OPEN || submitting}
+        disabled={!ORDERS_OPEN || submitting || !offerAccepted || !consentGiven}
         className="w-full px-8 py-5 rounded-xl bg-[var(--accent)] text-white font-bold text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
         style={{ boxShadow: "0 0 30px rgba(14,165,233,0.35)" }}
       >
@@ -231,18 +238,6 @@ export default function TryPage() {
           </>
         )}
       </button>
-
-      <p className="text-xs text-[var(--muted)] text-center mt-4">
-        Нажимая кнопку, ты подтверждаешь согласие с{" "}
-        <Link href="/offer" className="underline hover:text-[var(--accent)]">
-          офертой
-        </Link>{" "}
-        и{" "}
-        <Link href="/privacy" className="underline hover:text-[var(--accent)]">
-          обработкой персональных данных
-        </Link>
-        .
-      </p>
 
       <PlanPreview tier="try" />
 

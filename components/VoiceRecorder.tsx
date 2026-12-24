@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Loader2, AlertTriangle } from "lucide-react";
 import { transcribeAudio } from "@/lib/api";
+import { DataConsent } from "@/components/ConsentBoxes";
+import { useConsent } from "@/lib/consent";
 
-// Дольше не успеет расшифроваться за время, которое ждёт посредник (~/bp24-backend/pc_speech.py)
-const MAX_RECORD_MS = 2 * 60 * 1000;
+const MAX_RECORD_MS = 5 * 60 * 1000;
 
 type Phase = "idle" | "recording" | "transcribing" | "error";
 
@@ -17,6 +18,8 @@ interface Props {
 export function VoiceRecorder({ onText, disabled }: Props) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [askConsent, setAskConsent] = useState(false);
+  const consentGiven = useConsent();
 
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -50,6 +53,10 @@ export function VoiceRecorder({ onText, disabled }: Props) {
   async function start() {
     if (disabled) return;
     if (isStartingRef.current) return;
+    if (!consentGiven) {
+      setAskConsent(true); // голос — тоже данные: сначала согласие, потом запись
+      return;
+    }
     isStartingRef.current = true;
     setError(null);
     if (errorTimeoutRef.current) {
@@ -104,8 +111,8 @@ export function VoiceRecorder({ onText, disabled }: Props) {
         setPhase("idle");
         return;
       }
-      const { text } = await transcribeAudio(blob);
-      if (!text || !text.trim()) {
+      const text = await transcribeAudio(blob);
+      if (!text.trim()) {
         showTransientError("Не удалось разобрать речь — попробуй ещё раз громче и чётче.");
         return;
       }
@@ -149,11 +156,17 @@ export function VoiceRecorder({ onText, disabled }: Props) {
          isRecording ? <MicOff size={32} /> : <Mic size={32} />}
       </button>
 
+      {askConsent && !consentGiven && (
+        <div className="max-w-md">
+          <p className="text-xs mb-2 text-center">Перед записью нужно согласие. Поставь галочку и нажми на микрофон ещё раз.</p>
+          <DataConsent />
+        </div>
+      )}
       {isRecording && (
-        <p className="text-xs text-rose-500">● Идёт запись. Говори до 2 минут, потом нажми ещё раз — расшифруем.</p>
+        <p className="text-xs text-rose-500">● Идёт запись. Говори до 5 минут, потом нажми ещё раз — расшифруем.</p>
       )}
       {isTranscribing && (
-        <p className="text-xs text-[var(--muted)]">Распознаём речь, это займёт до минуты…</p>
+        <p className="text-xs text-[var(--muted)]">Распознаём речь, это займёт до двух минут…</p>
       )}
       {error && (
         <p className="text-xs text-rose-500 inline-flex items-center gap-1.5">
