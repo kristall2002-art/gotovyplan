@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
 import { BOT_URL, checkPromo, createOrder, createPayment, planPageUrl } from "@/lib/api";
+import { seen } from "@/lib/seen";
 
 interface Props {
   buttonLabel: string;
@@ -42,6 +43,8 @@ export function OrderForm({
   // Заявка сохранена, но счёт не создался: оплата временно не работает.
   const [unpaid, setUnpaid] = useState<{ id: number; token: string } | null>(null);
   const [consentGiven, setConsentGiven] = useState(false);
+
+  useEffect(() => seen("form"), []);
 
   const finalPrice = Math.round(basePrice * (1 - discountPct / 100));
 
@@ -102,6 +105,7 @@ export function OrderForm({
     const effectiveFinalPrice = Math.round(basePrice * (1 - effectiveDiscount / 100));
 
     setSubmitting(true);
+    seen("submit");
     try {
       const order = await createOrder({
         tariff,
@@ -127,6 +131,7 @@ export function OrderForm({
         setSubmitting(false);
         return;
       }
+      seen("pay");
       window.location.href = payment.confirmation_url;
     } catch (e) {
       setError((e as Error).message);

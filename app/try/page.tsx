@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IdeaInput } from "@/components/IdeaInput";
 import { ContactPicker, type ContactType } from "@/components/ContactPicker";
 import { PlanPreview } from "@/components/PlanPreview";
 import { BusinessContext } from "@/components/BusinessContext";
 import { PlanStatus } from "@/components/PlanStatus";
 import { createOrder, uploadAttachment } from "@/lib/api";
+import { seen } from "@/lib/seen";
 import { Gift, MapPin, Scale, AlertTriangle, Loader2 } from "lucide-react";
 
 function isValidEmail(v: string) {
@@ -29,6 +30,8 @@ export default function TryPage() {
   const [submitting, setSubmitting] = useState(false);
   const [planToken, setPlanToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => seen("form"), []);
 
   async function submit() {
     setError(null);
