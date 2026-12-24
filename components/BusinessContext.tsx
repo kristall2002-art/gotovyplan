@@ -5,6 +5,7 @@ import { Briefcase, MapPin } from "lucide-react";
 import { BUSINESS_TYPES, RUSSIA_REGIONS } from "@/lib/regions";
 import { Combobox } from "@/components/Combobox";
 import { loadCities, citiesByRegion, type City } from "@/lib/cities";
+import { setPlace, usePlace } from "@/lib/place";
 
 interface Props {
   businessType: string;
@@ -25,6 +26,7 @@ export function BusinessContext({
 }: Props) {
   const selectedHint = BUSINESS_TYPES.find((t) => t.value === businessType)?.hint;
   const [cities, setCities] = useState<City[] | null>(null);
+  const place = usePlace();
 
   useEffect(() => {
     loadCities().then(setCities).catch(() => setCities([]));
@@ -120,6 +122,26 @@ export function BusinessContext({
               disabled={!region}
             />
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="place" className="flex items-center gap-2 text-sm font-medium mb-2">
+            <MapPin size={14} className="text-[var(--accent)]" />
+            Место точки, если уже выбрано
+          </label>
+          <input
+            id="place"
+            type="text"
+            value={place}
+            maxLength={150}
+            onChange={(e) => setPlace(e.target.value)}
+            placeholder="Улица и дом или ближайшее метро"
+            className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--muted-bg)] text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+          />
+          <p className="mt-2 text-xs text-[var(--muted)]">
+            Нужно для карты конкурентов и данных о районе: без места этих разделов в плане не будет.
+            Войдёт в описание идеи. Пиши адрес помещения, не домашний.
+          </p>
         </div>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import { withPlace } from "@/lib/place";
+
 // Приём заявок, оплата и база — в России, на хостинге REG.RU (~/bp24-backend/moscow).
 export const API_BASE = "https://rinazolotareva.ru/bp24-api";
 
@@ -67,7 +69,7 @@ export async function createOrder(p: OrderPayload): Promise<{ ok: true; id: numb
   const res = await fetch(`${API_BASE}/api/order`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...p, consent: true, consent_version: CONSENT_VERSION }),
+    body: JSON.stringify({ ...p, idea: p.idea && withPlace(p.idea), consent: true, consent_version: CONSENT_VERSION }),
     signal: AbortSignal.timeout(60000),
   }).catch(() => null);
   if (res?.status === 422) throw new Error("Заявка не отправилась: проверь, что все поля заполнены верно.");
