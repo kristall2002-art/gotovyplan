@@ -188,7 +188,7 @@ export function VoiceRecorder({ onText, disabled }: Props) {
           recording ? "bg-rose-500 hover:bg-rose-600" : "bg-[var(--accent)] hover:opacity-90 hover:scale-105 disabled:opacity-50"
         }`}
         style={{
-          boxShadow: recording ? `0 0 0 ${4 + level * 18}px rgba(244,63,94,0.25)` : "0 0 25px rgba(14,165,233,0.4)",
+          boxShadow: recording ? `0 0 0 ${3 + level * 9}px rgba(244,63,94,0.25)` : "0 0 25px rgba(14,165,233,0.4)",
         }}
       >
         {phase === "asking" ? <Loader2 size={28} className="animate-spin" /> : recording ? <Square size={28} fill="currentColor" /> : <Mic size={32} />}
