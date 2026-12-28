@@ -114,7 +114,13 @@ export class PieceRecorder {
       this.h.onLevel(Math.min(1, level * 8));
     }
     const pause = this.quietSince ? now - this.quietSince : 0;
-    if (age > MAX_MS || (age > SOFT_MS && pause > 250) || (age > MIN_MS && pause > 600)) this.next();
+    if (age > MAX_MS || (age > SOFT_MS && pause > 250) || (age > MIN_MS && pause > 600)) {
+      try {
+        this.next();
+      } catch {
+        this.startedAt = now; // телефон не дал вторую запись рядом с первой: прежний кусок просто станет длиннее
+      }
+    }
   }
 
   private finish(reason: EndReason) {
