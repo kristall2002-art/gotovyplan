@@ -6,6 +6,7 @@ import { BOT_URL, CHANNEL_URL, ORDERS_OPEN, checkPromo, createOrder, createPayme
 import { ConsentBoxes } from "@/components/ConsentBoxes";
 import { useConsent } from "@/lib/consent";
 import { OrdersClosed } from "@/components/OrdersClosed";
+import { VOICE_BUSY_TEXT, voiceBusy } from "@/lib/recorder";
 import { seen } from "@/lib/seen";
 
 interface Props {
@@ -80,6 +81,10 @@ export function OrderForm({
   async function submit() {
     setError(null);
     setUnpaid(null);
+    if (voiceBusy.get()) {
+      setError(VOICE_BUSY_TEXT);
+      return;
+    }
     if (!contextValid) {
       setError("Заполни тип бизнеса, регион и город — без этого не получится посчитать цифры.");
       return;

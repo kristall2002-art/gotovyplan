@@ -66,7 +66,7 @@ export const metadata: Metadata = {
       "AI-сервис генерации бизнес-планов: быстрый расчёт, соцконтракт, план для банка с финмоделью, конструктор для консультантов.",
   },
   icons: {
-    icon: "/gotovyplan/favicon.ico",
+    icon: `${process.env.NEXT_PUBLIC_BASE}/favicon.ico`,
   },
   robots: {
     index: true,

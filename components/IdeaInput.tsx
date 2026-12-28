@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Paperclip, X } from "lucide-react";
 import { VoiceRecorder } from "@/components/VoiceRecorder";
 import { ORDERS_OPEN } from "@/lib/api";
+
+const DRAFT = "bp24-idea"; // черновик живёт в этой вкладке: перезагрузка страницы не стирает рассказ
 
 interface Props {
   value: string;
@@ -14,12 +16,32 @@ interface Props {
 export function IdeaInput({ value, onChange, onFileChange }: Props) {
   const [file, setFile] = useState<File | null>(null);
 
-  function appendTranscript(text: string) {
-    const cleaned = text.trim();
-    if (!cleaned) return;
-    const base = value.trim();
-    onChange(base ? `${base} ${cleaned}` : cleaned);
+  // Текст с микрофона приходит по ходу речи, а поле в это время можно править: дописываем к тому, что в нём сейчас.
+  const now = useRef(value);
+  useEffect(() => {
+    now.current = value;
+  }, [value]);
+
+  function change(v: string) {
+    now.current = v;
+    onChange(v);
+    try {
+      sessionStorage.setItem(DRAFT, v);
+    } catch {}
   }
+
+  function append(text: string) {
+    const base = now.current.trimEnd();
+    change(base ? `${base} ${text}` : text);
+  }
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(DRAFT);
+      if (saved && !now.current) onChange(saved);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- один раз при открытии
+  }, []);
 
   function onFile(f: File | null) {
     setFile(f);
@@ -30,18 +52,19 @@ export function IdeaInput({ value, onChange, onFileChange }: Props) {
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 mb-6">
       <h3 className="text-lg font-semibold mb-2">Расскажи свою идею</h3>
       <p className="text-sm text-[var(--muted)] mb-4">
-        Нажми на микрофон и наговори (до 5 минут за раз, можно несколько раз), или напиши текстом, или приложи файл.
+        Нажми на микрофон и говори сколько нужно, с паузами: текст появится сам, его можно поправить. Или напиши текстом, или приложи файл.
         Голос расшифровываем в России, на своём компьютере, и сразу удаляем.
       </p>
 
       <div className="flex justify-center mb-4">
-        <VoiceRecorder onText={appendTranscript} disabled={!ORDERS_OPEN} />
+        <VoiceRecorder onText={append} disabled={!ORDERS_OPEN} />
       </div>
 
       <textarea
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => change(e.target.value)}
         rows={12}
+        maxLength={20000}
         placeholder="Опиши: что хочешь делать, кто покупатель, чем отличаешься от конкурентов, есть ли уже опыт в этой нише…"
         className="w-full px-4 py-3 mb-3 rounded-xl border border-[var(--border)] bg-[var(--muted-bg)] text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] resize-y min-h-[320px]"
       />

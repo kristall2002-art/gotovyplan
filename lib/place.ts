@@ -1,28 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { createStore } from "@/lib/store";
 
 // Место будущей точки: одно на страницу. Поле — в BusinessContext, в заявку уходит строкой описания идеи (createOrder).
-let place = "";
-const listeners = new Set<() => void>();
-
-export function setPlace(value: string) {
-  place = value;
-  listeners.forEach((l) => l());
-}
-
-export function usePlace(): string {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    () => place,
-    () => "",
-  );
-}
+const place = createStore("");
+export const setPlace = place.set;
+export const usePlace = place.use;
 
 /** Описание идеи вместе с местом. Строку «Место точки: …» читает сборщик планов (place_of в bp24-backend/main.py). */
 export function withPlace(idea: string): string {
-  return place.trim() ? `${idea}\n\nМесто точки: ${place.trim()}` : idea;
+  const p = place.get().trim();
+  return p ? `${idea}\n\nМесто точки: ${p}` : idea;
 }

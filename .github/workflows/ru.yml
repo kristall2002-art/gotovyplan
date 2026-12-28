@@ -1,0 +1,24 @@
+# Копия сайта для российского хостинга: та же сборка с папкой /bp24. На хостинг её кладёт deploy-ru.sh.
+name: Build RU copy
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_BASE: /bp24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-ru
+          path: ./out
+          retention-days: 5

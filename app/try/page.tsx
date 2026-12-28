@@ -11,6 +11,7 @@ import { OrdersClosed } from "@/components/OrdersClosed";
 import { ORDERS_OPEN, createOrder, uploadFile } from "@/lib/api";
 import { ConsentBoxes } from "@/components/ConsentBoxes";
 import { useConsent } from "@/lib/consent";
+import { VOICE_BUSY_TEXT, voiceBusy } from "@/lib/recorder";
 import { seen } from "@/lib/seen";
 import { Gift, MapPin, Scale, AlertTriangle, Loader2 } from "lucide-react";
 
@@ -40,6 +41,10 @@ export default function TryPage() {
 
   async function submit() {
     setError(null);
+    if (voiceBusy.get()) {
+      setError(VOICE_BUSY_TEXT);
+      return;
+    }
 
     if (!businessType) {
       setError("Выбери тип бизнеса — это нужно для расчёта.");

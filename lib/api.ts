@@ -19,7 +19,7 @@ export interface PlanStatusInfo {
 
 // Страница заказа с кнопкой «Скачать». basePath сайта Next сюда сам не подставит.
 export function planPageUrl(orderId: number, token: string): string {
-  return `/gotovyplan/paid/?order=${orderId}&t=${encodeURIComponent(token)}`;
+  return `${process.env.NEXT_PUBLIC_BASE}/paid/?order=${orderId}&t=${encodeURIComponent(token)}`;
 }
 
 export function planFileUrl(token: string): string {
@@ -114,18 +114,18 @@ export async function upgradeRequest(orderId: number, email: string, targetTier:
   return res.json();
 }
 
-// Запись уходит в Россию и расшифровывается на нашем ПК в Рязани; ответа ждём, спрашивая раз в 2 секунды.
+// Кусок записи уходит в Россию и расшифровывается на нашем ПК в Рязани; ответа ждём, спрашивая раз в секунду.
 export async function transcribeAudio(blob: Blob): Promise<string> {
   const fd = new FormData();
-  fd.append("audio", blob, "voice.webm");
+  fd.append("audio", blob, "voice");
   fd.append("consent", "1");
   fd.append("consent_version", CONSENT_VERSION);
   const res = await fetch(`${API_BASE}/api/voice`, { method: "POST", body: fd, signal: AbortSignal.timeout(90000) });
   if (!res.ok) throw new Error(`${res.status}`);
   const { id } = (await res.json()) as { id: string };
-  for (const until = Date.now() + 200000; Date.now() < until; ) {
-    await new Promise((r) => setTimeout(r, 2000));
-    const v = await fetch(`${API_BASE}/api/voice/${id}`, { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+  for (const until = Date.now() + 100000; Date.now() < until; ) {
+    await new Promise((r) => setTimeout(r, 1000));
+    const v = await fetch(`${API_BASE}/api/voice/${id}`, { cache: "no-store", signal: AbortSignal.timeout(15000) }).then((r) => r.json()).catch(() => null);
     if (v?.state === "done") return v.text ?? "";
     if (v?.state === "fail") break;
   }
