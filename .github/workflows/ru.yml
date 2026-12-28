@@ -1,5 +1,5 @@
-# Копия сайта для российского хостинга: та же сборка с папкой /bp24. На хостинг её кладёт deploy-ru.sh.
-name: Build RU copy
+# Сборка сайта bp24.vseti-site.ru. На российский хостинг её кладёт deploy-ru.sh.
+name: Build site
 
 on:
   push:
@@ -15,8 +15,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          SITE_BASE: /bp24
       - uses: actions/upload-artifact@v4
         with:
           name: site-ru

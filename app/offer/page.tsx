@@ -26,8 +26,8 @@ export default function OfferPage() {
       </p>
       <p className="legal-meta">
         Действующая редакция размещена по адресу:{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/offer">
-          https://kristall2002-art.github.io/gotovyplan/offer
+        <a href="https://bp24.vseti-site.ru/offer">
+          https://bp24.vseti-site.ru/offer
         </a>
       </p>
 
@@ -61,8 +61,8 @@ export default function OfferPage() {
         </li>
         <li>
           Сайт:{" "}
-          <a href="https://kristall2002-art.github.io/gotovyplan/">
-            https://kristall2002-art.github.io/gotovyplan/
+          <a href="https://bp24.vseti-site.ru/">
+            https://bp24.vseti-site.ru/
           </a>
         </li>
         <li>Telegram-бот: @businessplan24_bot</li>
@@ -106,8 +106,8 @@ export default function OfferPage() {
       <p>
         2.1. <strong>Сервис / БП24</strong> — программно-информационный комплекс,
         размещённый по адресу{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/">
-          https://kristall2002-art.github.io/gotovyplan/
+        <a href="https://bp24.vseti-site.ru/">
+          https://bp24.vseti-site.ru/
         </a>{" "}
         и в Telegram-боте @businessplan24_bot, предоставляющий услуги по
         автоматизированной AI-генерации информационно-аналитических материалов
@@ -195,8 +195,8 @@ export default function OfferPage() {
       <p>
         4.1. Стоимость Услуг определяется выбранным Заказчиком Тарифом. Актуальные
         Тарифы и цены публикуются на сайте{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/">
-          https://kristall2002-art.github.io/gotovyplan/
+        <a href="https://bp24.vseti-site.ru/">
+          https://bp24.vseti-site.ru/
         </a>{" "}
         и в Telegram-боте @businessplan24_bot.
       </p>
@@ -739,8 +739,8 @@ export default function OfferPage() {
         12.1. Обработка персональных данных Заказчика осуществляется в соответствии
         с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и{" "}
         <Link href="/privacy">Политикой конфиденциальности</Link>, размещённой по адресу{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/privacy">
-          https://kristall2002-art.github.io/gotovyplan/privacy
+        <a href="https://bp24.vseti-site.ru/privacy">
+          https://bp24.vseti-site.ru/privacy
         </a>
         .
       </p>
@@ -749,8 +749,8 @@ export default function OfferPage() {
         12.2. Акцепт настоящей оферты не является согласием на обработку персональных
         данных. Согласие Заказчик даёт отдельно, отметкой в форме на сайте. Текст
         согласия:{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/consent">
-          https://kristall2002-art.github.io/gotovyplan/consent
+        <a href="https://bp24.vseti-site.ru/consent">
+          https://bp24.vseti-site.ru/consent
         </a>
         .
       </p>
@@ -861,8 +861,8 @@ export default function OfferPage() {
         </li>
         <li>
           Сайт:{" "}
-          <a href="https://kristall2002-art.github.io/gotovyplan/">
-            https://kristall2002-art.github.io/gotovyplan/
+          <a href="https://bp24.vseti-site.ru/">
+            https://bp24.vseti-site.ru/
           </a>
         </li>
         <li>Telegram: @businessplan24_bot</li>

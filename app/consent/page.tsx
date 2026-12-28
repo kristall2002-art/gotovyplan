@@ -23,8 +23,8 @@ export default function ConsentPage() {
       </p>
       <p className="legal-meta">
         Действующая редакция размещена по адресу:{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/consent">
-          https://kristall2002-art.github.io/gotovyplan/consent
+        <a href="https://bp24.vseti-site.ru/consent">
+          https://bp24.vseti-site.ru/consent
         </a>
       </p>
 
@@ -53,8 +53,8 @@ export default function ConsentPage() {
         оказания услуг по{" "}
         <Link href="/offer">публичной оферте</Link> сервиса «БП24 — готовый бизнес-план»
         (далее — «Сервис»), размещённого на сайте{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/">
-          https://kristall2002-art.github.io/gotovyplan/
+        <a href="https://bp24.vseti-site.ru/">
+          https://bp24.vseti-site.ru/
         </a>{" "}
         и в Telegram-боте @businessplan24_bot.
       </p>
@@ -257,8 +257,8 @@ export default function ConsentPage() {
         </li>
         <li>
           Сайт:{" "}
-          <a href="https://kristall2002-art.github.io/gotovyplan/">
-            https://kristall2002-art.github.io/gotovyplan/
+          <a href="https://bp24.vseti-site.ru/">
+            https://bp24.vseti-site.ru/
           </a>
         </li>
         <li>Telegram: @businessplan24_bot</li>

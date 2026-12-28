@@ -17,9 +17,9 @@ export interface PlanStatusInfo {
   email_sent: boolean;
 }
 
-// Страница заказа с кнопкой «Скачать». basePath сайта Next сюда сам не подставит.
+// Страница заказа с кнопкой «Скачать».
 export function planPageUrl(orderId: number, token: string): string {
-  return `${process.env.NEXT_PUBLIC_BASE}/paid/?order=${orderId}&t=${encodeURIComponent(token)}`;
+  return `/paid/?order=${orderId}&t=${encodeURIComponent(token)}`;
 }
 
 export function planFileUrl(token: string): string {

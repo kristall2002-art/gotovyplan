@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const SITE_URL = "https://kristall2002-art.github.io/gotovyplan";
+const SITE_URL = "https://bp24.vseti-site.ru";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

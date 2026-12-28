@@ -35,7 +35,7 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "БП24",
-  url: "https://kristall2002-art.github.io/gotovyplan",
+  url: "https://bp24.vseti-site.ru",
   inLanguage: "ru-RU",
   description:
     "AI-сервис генерации бизнес-планов: быстрый расчёт, соцконтракт, полный план для банка, конструктор для консультантов.",

@@ -55,7 +55,7 @@ const offerJsonLd = {
       price: "14990",
       priceCurrency: "RUB",
       availability: "https://schema.org/InStock",
-      url: "https://kristall2002-art.github.io/gotovyplan/full",
+      url: "https://bp24.vseti-site.ru/full",
     },
     {
       "@type": "Offer",
@@ -63,7 +63,7 @@ const offerJsonLd = {
       price: "24990",
       priceCurrency: "RUB",
       availability: "https://schema.org/InStock",
-      url: "https://kristall2002-art.github.io/gotovyplan/full",
+      url: "https://bp24.vseti-site.ru/full",
     },
   ],
 };

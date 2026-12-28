@@ -23,8 +23,8 @@ export default function PrivacyPage() {
       </p>
       <p className="legal-meta">
         Действующая редакция размещена по адресу:{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/privacy">
-          https://kristall2002-art.github.io/gotovyplan/privacy
+        <a href="https://bp24.vseti-site.ru/privacy">
+          https://bp24.vseti-site.ru/privacy
         </a>
       </p>
 
@@ -63,8 +63,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           Сайт:{" "}
-          <a href="https://kristall2002-art.github.io/gotovyplan/">
-            https://kristall2002-art.github.io/gotovyplan/
+          <a href="https://bp24.vseti-site.ru/">
+            https://bp24.vseti-site.ru/
           </a>
         </li>
         <li>Telegram-бот: @businessplan24_bot</li>
@@ -104,8 +104,8 @@ export default function PrivacyPage() {
 
       <p>
         2.3. <strong>Пользователь</strong> — любое лицо, посетившее сайт{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/">
-          https://kristall2002-art.github.io/gotovyplan/
+        <a href="https://bp24.vseti-site.ru/">
+          https://bp24.vseti-site.ru/
         </a>{" "}
         или использующее Telegram-бот @businessplan24_bot.
       </p>
@@ -118,8 +118,8 @@ export default function PrivacyPage() {
 
       <p>
         2.5. <strong>Сервис / БП24</strong> — сайт{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/">
-          https://kristall2002-art.github.io/gotovyplan/
+        <a href="https://bp24.vseti-site.ru/">
+          https://bp24.vseti-site.ru/
         </a>{" "}
         и Telegram-бот @businessplan24_bot.
       </p>
@@ -271,8 +271,8 @@ export default function PrivacyPage() {
         5.2. Согласие на обработку ПД оформляется отдельным документом{" "}
         <Link href="/consent">«Согласие на обработку персональных данных»</Link>,
         размещённым по адресу{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/consent">
-          https://kristall2002-art.github.io/gotovyplan/consent
+        <a href="https://bp24.vseti-site.ru/consent">
+          https://bp24.vseti-site.ru/consent
         </a>
         .
       </p>
@@ -549,8 +549,8 @@ export default function PrivacyPage() {
 
       <p>
         12.3. Действующая редакция Политики постоянно доступна по адресу{" "}
-        <a href="https://kristall2002-art.github.io/gotovyplan/privacy">
-          https://kristall2002-art.github.io/gotovyplan/privacy
+        <a href="https://bp24.vseti-site.ru/privacy">
+          https://bp24.vseti-site.ru/privacy
         </a>
         .
       </p>

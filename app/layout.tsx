@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin", "cyrillic"],
 });
 
-const SITE_URL = "https://kristall2002-art.github.io/gotovyplan";
+const SITE_URL = "https://bp24.vseti-site.ru";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
       "AI-сервис генерации бизнес-планов: быстрый расчёт, соцконтракт, план для банка с финмоделью, конструктор для консультантов.",
   },
   icons: {
-    icon: `${process.env.NEXT_PUBLIC_BASE}/favicon.ico`,
+    icon: "/favicon.ico",
   },
   robots: {
     index: true,

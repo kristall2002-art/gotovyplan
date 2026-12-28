@@ -11,7 +11,7 @@ let inflight: Promise<City[]> | null = null;
 export function loadCities(): Promise<City[]> {
   if (cache) return Promise.resolve(cache);
   if (inflight) return inflight;
-  inflight = fetch(`${process.env.NEXT_PUBLIC_BASE}/cities.json`)
+  inflight = fetch("/cities.json")
     .then((r) => {
       if (!r.ok) throw new Error("cities.json not found");
       return r.json() as Promise<City[]>;
