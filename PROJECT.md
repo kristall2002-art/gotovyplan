@@ -2,7 +2,7 @@
 
 AI-сервис автоматической генерации бизнес-планов под РФ-аудиторию.
 
-- **Сайт:** https://kristall2002-art.github.io/gotovyplan/
+- **Сайт:** https://bp24.vseti-site.ru/ (GitHub Pages; прежний kristall2002-art.github.io/gotovyplan пересылает сюда)
 - **API:** https://bp24-api.152-53-60-176.nip.io
 - **Telegram-бот:** https://t.me/businessplan24_bot
 - **Telegram-канал:** https://t.me/+NxIFCQBuxsA3Mzdi (приватный)
@@ -33,7 +33,7 @@ AI-сервис автоматической генерации бизнес-п�
 ## Архитектура
 
 ```
-Клиент в РФ → kristall2002-art.github.io/gotovyplan (Next.js 16 static export)
+Клиент в РФ → bp24.vseti-site.ru (Next.js 16 static export)
                       │
                       │ fetch на bp24-api.152-53-60-176.nip.io
                       ▼
