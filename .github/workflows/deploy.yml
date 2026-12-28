@@ -1,10 +1,8 @@
-# Прежний адрес kristall2002-art.github.io/gotovyplan: только пересылает на bp24.vseti-site.ru, сохраняя страницу и номер заказа.
-name: Old address redirect
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: [old-address/**, .github/workflows/deploy.yml]
   workflow_dispatch:
 
 permissions:
@@ -17,21 +15,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: touch ./out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          mkdir out && touch out/.nojekyll
-          cp old-address/page.html out/404.html
-          for p in . upgrade try quick soc full pro reviews offer privacy consent paid; do
-            mkdir -p "out/$p" && cp old-address/page.html "out/$p/index.html"
-          done
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
       - uses: actions/deploy-pages@v4
         id: deployment
