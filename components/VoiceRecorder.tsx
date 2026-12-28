@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Loader2, Mic, RotateCw, Square } from "lucide-react";
-import { transcribeAudio } from "@/lib/api";
+import { transcribeAudio, warmVoice } from "@/lib/api";
 import { DataConsent } from "@/components/ConsentBoxes";
 import { useConsent } from "@/lib/consent";
 import { PieceRecorder, voiceBusy } from "@/lib/recorder";
@@ -62,6 +62,10 @@ export function VoiceRecorder({ onText, disabled }: Props) {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [busy]);
+
+  useEffect(() => {
+    if (!disabled) warmVoice();
+  }, [disabled]);
 
   useEffect(() => {
     gone.current = false;

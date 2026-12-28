@@ -114,6 +114,11 @@ export async function upgradeRequest(orderId: number, email: string, targetTier:
   return res.json();
 }
 
+// Человек открыл форму: пусть распознаватель на ПК проснётся, пока он дойдёт до микрофона.
+export function warmVoice() {
+  fetch(`${API_BASE}/api/voice/warm`, { method: "POST" }).catch(() => {});
+}
+
 // Кусок записи уходит в Россию и расшифровывается на нашем ПК в Рязани; ответа ждём, спрашивая раз в секунду.
 export async function transcribeAudio(blob: Blob): Promise<string> {
   const fd = new FormData();
