@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ArrowRight, KeyRound, Loader2, Mail, Lock, ChevronRight } from "lucide-react";
+import { IphonePay } from "@/components/IphonePay";
 import { OrdersClosed } from "@/components/OrdersClosed";
 import { ORDERS_OPEN, upgradeRequest, upgradeVerify } from "@/lib/api";
+import { iphonePayUrl, useBackFromPay } from "@/lib/iphone";
 
 const TARGETS = [
   { value: "quick", label: "Быстрый расчёт", price: 990 },
@@ -23,6 +25,9 @@ export default function UpgradePage() {
   const [code, setCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Код из письма одноразовый: вернулся с оплаты и жмёт другую кнопку — ведём на тот же счёт.
+  const payUrl = useRef<string | null>(null);
+  useBackFromPay(useCallback(() => setSubmitting(false), []));
 
   async function requestCode() {
     setError(null);
@@ -50,7 +55,7 @@ export default function UpgradePage() {
     }
   }
 
-  async function verifyAndPay() {
+  async function verifyAndPay(viaSafari: boolean) {
     setError(null);
     if (!/^\d{6}$/.test(code.trim())) {
       setError("Код — 6 цифр из письма.");
@@ -59,8 +64,8 @@ export default function UpgradePage() {
     const id = parseInt(orderId.trim(), 10);
     setSubmitting(true);
     try {
-      const result = await upgradeVerify(id, code.trim(), target);
-      window.location.href = result.confirmation_url;
+      payUrl.current ??= (await upgradeVerify(id, code.trim(), target)).confirmation_url;
+      window.location.href = viaSafari ? iphonePayUrl(payUrl.current) : payUrl.current;
     } catch (e) {
       const msg = (e as Error).message;
       if (msg.includes("403")) setError("Код неверный — проверь письмо.");
@@ -201,16 +206,18 @@ export default function UpgradePage() {
 
             <button
               type="button"
-              onClick={verifyAndPay}
+              onClick={() => verifyAndPay(false)}
               disabled={submitting || code.length !== 6}
               className="w-full px-6 py-4 rounded-xl bg-[var(--accent)] text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {submitting ? <><Loader2 size={18} className="animate-spin" /> Готовим оплату…</> : <>Перейти к оплате разницы <ArrowRight size={18} /></>}
             </button>
 
+            <IphonePay onClick={() => verifyAndPay(true)} disabled={submitting || code.length !== 6} />
+
             <button
               type="button"
-              onClick={() => { setStep(1); setCode(""); setError(null); }}
+              onClick={() => { setStep(1); setCode(""); setError(null); payUrl.current = null; }}
               className="w-full text-center text-sm text-[var(--muted)] hover:text-[var(--accent)]"
             >
               ← Назад

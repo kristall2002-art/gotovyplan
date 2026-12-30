@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
 import { BOT_URL, CHANNEL_URL, ORDERS_OPEN, checkPromo, createOrder, createPayment, planPageUrl, uploadFile } from "@/lib/api";
 import { ConsentBoxes } from "@/components/ConsentBoxes";
+import { IphonePay } from "@/components/IphonePay";
 import { useConsent } from "@/lib/consent";
+import { iphonePayUrl, useBackFromPay } from "@/lib/iphone";
 import { OrdersClosed } from "@/components/OrdersClosed";
 import { VOICE_BUSY_TEXT, voiceBusy } from "@/lib/recorder";
 import { seen } from "@/lib/seen";
@@ -51,6 +53,7 @@ export function OrderForm({
   const consentGiven = useConsent();
 
   useEffect(() => seen("form"), []);
+  useBackFromPay(useCallback(() => setSubmitting(false), []));
 
   const finalPrice = Math.round(basePrice * (1 - discountPct / 100));
 
@@ -78,7 +81,7 @@ export function OrderForm({
     return 0;
   }
 
-  async function submit() {
+  async function submit(viaSafari: boolean) {
     setError(null);
     setUnpaid(null);
     if (voiceBusy.get()) {
@@ -140,12 +143,14 @@ export function OrderForm({
         return;
       }
       seen("pay");
-      window.location.href = payment.confirmation_url;
+      window.location.href = viaSafari ? iphonePayUrl(payment.confirmation_url) : payment.confirmation_url;
     } catch (e) {
       setError((e as Error).message);
       setSubmitting(false);
     }
   }
+
+  const blocked = !ORDERS_OPEN || submitting || !offerAccepted || !consentGiven || !name.trim() || !email.trim();
 
   return (
     <div
@@ -255,8 +260,8 @@ export function OrderForm({
 
       <button
         type="button"
-        onClick={submit}
-        disabled={!ORDERS_OPEN || submitting || !offerAccepted || !consentGiven || !name.trim() || !email.trim()}
+        onClick={() => submit(false)}
+        disabled={blocked}
         className="w-full px-8 py-4 rounded-xl bg-[var(--accent)] text-white font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {submitting ? (
@@ -274,6 +279,8 @@ export function OrderForm({
           </>
         )}
       </button>
+
+      <IphonePay onClick={() => submit(true)} disabled={blocked} />
 
       <p className="text-xs text-[var(--muted)] text-center mt-3">
         Оплата через ЮKassa: карта, СБП, SberPay, YandexPay. Чек на email.
