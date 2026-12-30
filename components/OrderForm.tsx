@@ -4,9 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { Tag, Check, Loader2 } from "lucide-react";
 import { BOT_URL, CHANNEL_URL, ORDERS_OPEN, checkPromo, createOrder, createPayment, planPageUrl, uploadFile } from "@/lib/api";
 import { ConsentBoxes } from "@/components/ConsentBoxes";
-import { IphonePay } from "@/components/IphonePay";
+import { BrowserPay } from "@/components/BrowserPay";
 import { useConsent } from "@/lib/consent";
-import { iphonePayUrl, useBackFromPay } from "@/lib/iphone";
+import { browserPayUrl, useBackFromPay } from "@/lib/browser-pay";
 import { OrdersClosed } from "@/components/OrdersClosed";
 import { VOICE_BUSY_TEXT, voiceBusy } from "@/lib/recorder";
 import { seen } from "@/lib/seen";
@@ -81,7 +81,7 @@ export function OrderForm({
     return 0;
   }
 
-  async function submit(viaSafari: boolean) {
+  async function submit(viaBrowser: boolean) {
     setError(null);
     setUnpaid(null);
     if (voiceBusy.get()) {
@@ -143,7 +143,7 @@ export function OrderForm({
         return;
       }
       seen("pay");
-      window.location.href = viaSafari ? iphonePayUrl(payment.confirmation_url) : payment.confirmation_url;
+      window.location.href = viaBrowser ? browserPayUrl(payment.confirmation_url) : payment.confirmation_url;
     } catch (e) {
       setError((e as Error).message);
       setSubmitting(false);
@@ -280,7 +280,7 @@ export function OrderForm({
         )}
       </button>
 
-      <IphonePay onClick={() => submit(true)} disabled={blocked} />
+      <BrowserPay onClick={() => submit(true)} disabled={blocked} />
 
       <p className="text-xs text-[var(--muted)] text-center mt-3">
         Оплата через ЮKassa: карта, СБП, SberPay, YandexPay. Чек на email.
