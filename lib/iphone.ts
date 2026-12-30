@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 
 // На iPhone во встроенном окне Telegram и MAX страница ЮKassa белая, в Safari открывается. Общая страница перехода
 // открывает оплату в Safari; хозяин страницы — «Карта Парк Аватар», правила — ~/oplata-page/PODKLYUCHENIE.md.
-const BRIDGE = "https://kristall2002-art.github.io/oplata/";
+const BRIDGE = "https://oplata.vseti-site.ru/";
 const BRIDGE_OK = /^https:\/\/yoomoney\.ru\/checkout\/payments\/v2\/contract(\/[a-z]+)?\?orderId=[0-9a-f-]{36}$/; // как на странице
 
 export const IPHONE_BTN = "📱 Оплатить с iPhone";
